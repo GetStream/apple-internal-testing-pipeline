@@ -138,4 +138,5 @@ pkg:gem/xctest_list
 pkg:githubactions/8398a7/action-slack
 pkg:githubactions/actions/checkout
 pkg:githubactions/actions/dependency-review-action
+pkg:githubactions/ruby/setup-ruby
 pkg:githubactions/slackapi/slack-github-action
