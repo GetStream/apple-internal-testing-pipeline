@@ -48,7 +48,7 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       XCODE_VERSION: '27.1'
     steps:
-    - uses: actions/checkout@v4.1.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - uses: ./.github/actions/ruby-cache
     - name: Switch dependencies branch
       if: inputs.branch != ''
@@ -66,7 +66,7 @@ jobs:
     needs: [integration]
     if: failure()
     steps:
-      - uses: slackapi/slack-github-action@v4
+      - uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK_NIGHTLY_CHECKS }}
           webhook-type: incoming-webhook
