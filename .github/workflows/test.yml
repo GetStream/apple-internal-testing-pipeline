@@ -37,18 +37,15 @@ jobs:
       matrix:
         include:
           - project: 'TestFrameworks'
-            runner: 'macos-27'
           - project: 'TestStreamChat'
-            runner: 'macos-27'
           - project: 'TestStreamChatAI'
-            runner: 'macos-27'
       fail-fast: false
-    runs-on: ${{ matrix.runner }}
+    runs-on: { group: scaleway-macos }
     env:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      XCODE_VERSION: '27.1'
+      XCODE_VERSION: '26.2'
     steps:
-    - uses: actions/checkout@v4.1.1
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - uses: ./.github/actions/ruby-cache
     - name: Switch dependencies branch
       if: inputs.branch != ''
@@ -66,10 +63,14 @@ jobs:
     needs: [integration]
     if: failure()
     steps:
-      - uses: 8398a7/action-slack@v3
+      - uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
-          status: failure
-          text: "⚠️ The integration testing pipeline failed."
-          fields: repo,commit,author,workflow
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_NIGHTLY_CHECKS }}
+          webhook: ${{ secrets.SLACK_WEBHOOK_NIGHTLY_CHECKS }}
+          webhook-type: incoming-webhook
+          payload: |
+            text: ${{ toJSON('⚠️ The integration testing pipeline failed.') }}
+            attachments:
+              - color: danger
+                title: ${{ toJSON(format('{0} failed', github.workflow)) }}
+                title_link: ${{ toJSON(format('{0}/{1}/actions/runs/{2}', github.server_url, github.repository, github.run_id)) }}
+                text: ${{ toJSON(format('Repository: <{0}/{1}|{1}> | Commit: <{0}/{1}/commit/{2}|{2}> | Triggered by: {3}', github.server_url, github.repository, github.sha, github.actor)) }}

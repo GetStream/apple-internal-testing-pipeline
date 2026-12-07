@@ -337,4 +337,4 @@ DEPENDENCIES
   fastlane-plugin-stream_actions (= 0.3.101)
 
 BUNDLED WITH
-   2.3.26
+   2.5.17
