@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		8A105BA93013B09200C694BA /* StreamChatAI in Frameworks */ = {isa = PBXBuildFile; productRef = 8A105BA83013B09200C694BA /* StreamChatAI */; };
+		8A105BA93013B09200C694BA /* StreamAgentsUI in Frameworks */ = {isa = PBXBuildFile; productRef = 8A105BA83013B09200C694BA /* StreamAgentsUI */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,7 +27,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8A105BA93013B09200C694BA /* StreamChatAI in Frameworks */,
+				8A105BA93013B09200C694BA /* StreamAgentsUI in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -70,7 +70,7 @@
 			);
 			name = TestStreamChatAI;
 			packageProductDependencies = (
-				8A105BA83013B09200C694BA /* StreamChatAI */,
+				8A105BA83013B09200C694BA /* StreamAgentsUI */,
 			);
 			productName = TestStreamChatAI;
 			productReference = 8A105B8F3013AF8300C694BA /* TestStreamChatAI.app */;
@@ -101,7 +101,7 @@
 			mainGroup = 8A105B863013AF8300C694BA;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				8A105B9D3013B09200C694BA /* XCRemoteSwiftPackageReference "stream-chat-swift" */,
+				8A105B9D3013B09200C694BA /* XCRemoteSwiftPackageReference "stream-agents-swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8A105B903013AF8300C694BA /* Products */;
@@ -339,21 +339,21 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		8A105B9D3013B09200C694BA /* XCRemoteSwiftPackageReference "stream-chat-swift" */ = {
+		8A105B9D3013B09200C694BA /* XCRemoteSwiftPackageReference "stream-agents-swift" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/GetStream/stream-chat-swift";
+			repositoryURL = "https://github.com/GetStream/stream-agents-swift";
 			requirement = {
-				branch = develop;
+				branch = main;
 				kind = branch;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		8A105BA83013B09200C694BA /* StreamChatAI */ = {
+		8A105BA83013B09200C694BA /* StreamAgentsUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 8A105B9D3013B09200C694BA /* XCRemoteSwiftPackageReference "stream-chat-swift" */;
-			productName = StreamChatAI;
+			package = 8A105B9D3013B09200C694BA /* XCRemoteSwiftPackageReference "stream-agents-swift" */;
+			productName = StreamAgentsUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

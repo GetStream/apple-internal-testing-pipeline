@@ -3,7 +3,7 @@
 //
 
 import SwiftUI
-import StreamChatAI
+import StreamAgentsUI
 
 @main
 struct TestStreamChatAIApp: App {
