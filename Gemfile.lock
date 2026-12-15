@@ -177,7 +177,7 @@ GEM
       xcodeproj (>= 1.13.0, < 2.0.0)
       xcpretty (~> 0.4.1)
       xcpretty-travis-formatter (>= 0.0.3, < 2.0.0)
-    fastlane-plugin-stream_actions (0.3.101)
+    fastlane-plugin-stream_actions (0.7.0)
       xctest_list (= 1.2.1)
     fastlane-sirp (1.1.0)
     ffi (1.17.1)
@@ -334,7 +334,7 @@ PLATFORMS
 DEPENDENCIES
   cocoapods
   fastlane
-  fastlane-plugin-stream_actions (= 0.3.101)
+  fastlane-plugin-stream_actions (= 0.7.0)
 
 BUNDLED WITH
    2.5.17
